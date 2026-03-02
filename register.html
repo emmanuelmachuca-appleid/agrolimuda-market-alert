@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro – Agrolimuda Alertas de Mercado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:       #008929;
+      --green-dark:  #006b20;
+      --green-light: #e6f4ea;
+      --green-mid:   #00a832;
+      --dark:        #111827;
+      --gray:        #6b7280;
+      --gray-light:  #9ca3af;
+      --light:       #f9fafb;
+      --border:      #e5e7eb;
+      --white:       #ffffff;
+      --red:         #ef4444;
+      --radius:      12px;
+      --shadow-sm:   0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md:   0 4px 20px rgba(0,0,0,0.10);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .logo-wrap img { height: 44px; display: block; }
+
+    .header-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .header-back:hover { color: var(--green); }
+
+    .header-back svg {
+      width: 16px; height: 16px;
+      fill: currentColor;
+    }
+
+    /* ── PAGE LAYOUT ── */
+    .page-wrap {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 72px);
+    }
+
+    /* ── LEFT PANEL ── */
+    .left-panel {
+      background: linear-gradient(150deg, #003d12 0%, var(--green-dark) 45%, var(--green) 100%);
+      color: var(--white);
+      padding: 64px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .left-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .left-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: rgba(255,255,255,0.85);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+      width: fit-content;
+    }
+
+    .left-panel h1 {
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.3px;
+      margin-bottom: 18px;
+    }
+
+    .left-panel h1 em {
+      font-style: normal;
+      color: #86efac;
+    }
+
+    .left-panel p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 380px;
+    }
+
+    .benefits-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .benefits-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.5;
+    }
+
+    .benefits-list li .check {
+      width: 22px; height: 22px;
+      background: rgba(134,239,172,0.2);
+      border: 1.5px solid #86efac;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .benefits-list li .check svg {
+      width: 12px; height: 12px;
+      fill: #86efac;
+    }
+
+    .left-brand {
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .left-brand img {
+      height: 28px;
+      filter: brightness(0) invert(1);
+      opacity: 0.8;
+    }
+
+    .left-brand span {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ── RIGHT PANEL (FORM) ── */
+    .right-panel {
+      background: var(--white);
+      padding: 64px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .form-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .form-subtitle {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 32px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    label .req { color: var(--red); margin-left: 2px; }
+
+    input, select, textarea {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--dark);
+      background: var(--light);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(0,137,41,0.10);
+      background: var(--white);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: var(--gray-light);
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='%236b7280'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    /* ── CHECKBOX CONSENT ── */
+    .consent-group {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--light);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 4px;
+    }
+
+    .consent-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      accent-color: var(--green);
+      margin-top: 1px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    .consent-group input[type="checkbox"]:focus {
+      box-shadow: none;
+      border: none;
+    }
+
+    .consent-text {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    .consent-text strong { color: var(--dark); }
+
+    .consent-text a {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .consent-text a:hover { text-decoration: underline; }
+
+    /* ── SUBMIT ── */
+    .submit-wrap {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--green);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(0,137,41,0.25);
+    }
+
+    .btn-submit:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0,137,41,0.35);
+    }
+
+    .btn-submit svg { width: 18px; height: 18px; fill: var(--white); }
+
+    .form-note {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 12px;
+      color: var(--gray-light);
+      margin-top: 4px;
+    }
+
+    .form-note a { color: var(--green); text-decoration: none; }
+
+    /* ── SUCCESS STATE ── */
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .success-screen .success-icon {
+      width: 72px; height: 72px;
+      background: var(--green-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .success-screen .success-icon svg {
+      width: 36px; height: 36px;
+      fill: var(--green);
+    }
+
+    .success-screen h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .success-screen p {
+      font-size: 15px;
+      color: var(--gray);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .btn-back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-back-home:hover { background: var(--green-dark); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 20px 24px;
+      font-size: 12px;
+    }
+
+    footer a { color: rgba(255,255,255,0.65); text-decoration: none; }
+    footer a:hover { color: var(--white); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .page-wrap { grid-template-columns: 1fr; }
+      .left-panel { padding: 48px 32px; }
+      .right-panel { padding: 48px 32px; }
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 0 20px; }
+      .left-panel { padding: 36px 20px; }
+      .right-panel { padding: 36px 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+      .consent-group { grid-column: 1; }
+      .submit-wrap { grid-column: 1; }
+      .form-note { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-wrap">
+      <img src="logo_limuda.png" alt="Limuda – Agrolimuda" />
+    </div>
+    <a href="index.html" class="header-back">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      Volver al informe
+    </a>
+  </header>
+
+  <!-- MAIN -->
+  <div class="page-wrap">
+
+    <!-- LEFT: Info panel -->
+    <div class="left-panel">
+      <div class="left-eyebrow">Alertas en tiempo real</div>
+      <h1>Mantente informado sobre el mercado <em>agroquímico global</em></h1>
+      <p>Recibí actualizaciones directas de Shandong Limuda Co. Ltd. sobre precios, disponibilidad y disrupciones en la cadena de suministro.</p>
+
+      <ul class="benefits-list">
+        <li>
+          <span class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+          Alertas de precios en tiempo real para los principales activos
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+          Información sobre disponibilidad de productos y disrupciones logísticas
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+          Análisis de impacto geopolítico sobre materias primas
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+          Contacto directo con el equipo comercial de Limuda
+        </li>
+      </ul>
+
+      <div class="left-brand">
+        <img src="logo_limuda.png" alt="Limuda" />
+        <span>Shandong Limuda Co., Ltd. — China</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div class="right-panel">
+
+      <!-- Form -->
+      <div id="form-container">
+        <h2 class="form-title">Crear mi registro</h2>
+        <p class="form-subtitle">Completá tus datos para recibir información actualizada del mercado agroquímico.</p>
+
+        <form id="register-form" class="form-grid"
+              action="https://formspree.io/f/emmanuel@agrolimuda.com"
+              method="POST"
+              onsubmit="handleSubmit(event)">
+
+          <!-- Nombre -->
+          <div class="form-group">
+            <label for="nombre">Nombre <span class="req">*</span></label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan" required />
+          </div>
+
+          <!-- Apellido -->
+          <div class="form-group">
+            <label for="apellido">Apellido <span class="req">*</span></label>
+            <input type="text" id="apellido" name="apellido" placeholder="Ej: Pérez" required />
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Correo electrónico <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required />
+          </div>
+
+          <!-- Teléfono -->
+          <div class="form-group">
+            <label for="telefono">Teléfono / WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="telefono" name="telefono" placeholder="+595 981 000000" required />
+          </div>
+
+          <!-- Ciudad -->
+          <div class="form-group">
+            <label for="ciudad">Ciudad <span class="req">*</span></label>
+            <input type="text" id="ciudad" name="ciudad" placeholder="Ej: Asunción" required />
+          </div>
+
+          <!-- Departamento -->
+          <div class="form-group">
+            <label for="departamento">Departamento / Provincia <span class="req">*</span></label>
+            <input type="text" id="departamento" name="departamento" placeholder="Ej: Central" required />
+          </div>
+
+          <!-- País -->
+          <div class="form-group full">
+            <label for="pais">País <span class="req">*</span></label>
+            <select id="pais" name="pais" required>
+              <option value="" disabled selected>Seleccioná tu país</option>
+              <option>Paraguay</option>
+              <option>Argentina</option>
+              <option>Uruguay</option>
+              <option>Brasil</option>
+              <option>Bolivia</option>
+              <option>Chile</option>
+              <option>Colombia</option>
+              <option>Perú</option>
+              <option>Ecuador</option>
+              <option>Venezuela</option>
+              <option>México</option>
+              <option>Otro</option>
+            </select>
+          </div>
+
+          <!-- Empresa (opcional) -->
+          <div class="form-group full">
+            <label for="empresa">Empresa / Organización <span style="color:var(--gray-light);font-weight:400">(opcional)</span></label>
+            <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa o distribuidora" />
+          </div>
+
+          <!-- Productos de interés (opcional) -->
+          <div class="form-group full">
+            <label for="interes">Productos de interés <span style="color:var(--gray-light);font-weight:400">(opcional)</span></label>
+            <textarea id="interes" name="interes" placeholder="Ej: Glifosato, Clorantraniliprol, Clomazona CE..."></textarea>
+          </div>
+
+          <!-- Consentimiento -->
+          <div class="consent-group">
+            <input type="checkbox" id="consent" name="consent" value="Autorizado" required />
+            <div class="consent-text">
+              <strong>Autorización de contacto:</strong> Autorizo a <strong>Shandong Limuda Co., Ltd.</strong> y a su representante en la región (<a href="https://agrolimuda.com" target="_blank">Agrolimuda.com</a>) a contactarme por correo electrónico, teléfono o WhatsApp para enviarme información comercial, alertas de mercado y novedades sobre productos agroquímicos. Entiendo que puedo revocar este consentimiento en cualquier momento.
+            </div>
+          </div>
+
+          <!-- Campo oculto para identificar el origen -->
+          <input type="hidden" name="_subject" value="Nuevo registro – Alerta de Mercado Agrolimuda" />
+          <input type="hidden" name="_replyto" id="reply-to" value="" />
+          <input type="hidden" name="_next" value="" />
+
+          <!-- Submit -->
+          <div class="submit-wrap">
+            <button type="submit" class="btn-submit">
+              <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+              Registrarme y recibir alertas
+            </button>
+          </div>
+
+          <p class="form-note">
+            Tus datos son confidenciales y no serán compartidos con terceros.<br>
+            Al registrarte aceptás nuestra política de privacidad. &nbsp;·&nbsp;
+            <a href="https://agrolimuda.com" target="_blank">Visitar Agrolimuda.com</a>
+          </p>
+
+        </form>
+      </div>
+
+      <!-- Success screen -->
+      <div class="success-screen" id="success-screen">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <h2>¡Registro exitoso!</h2>
+        <p>Gracias por registrarte. El equipo de <strong>Shandong Limuda Co., Ltd.</strong> se pondrá en contacto contigo a la brevedad con las últimas actualizaciones del mercado agroquímico.</p>
+        <a href="index.html" class="btn-back-home">
+          Volver al informe de mercado
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      <strong style="color:rgba(255,255,255,0.7)">Shandong Limuda Co., Ltd.</strong> &nbsp;|&nbsp;
+      <a href="mailto:agrolimuda@agrolimuda.com">agrolimuda@agrolimuda.com</a> &nbsp;|&nbsp;
+      <a href="https://agrolimuda.com" target="_blank">agrolimuda.com</a>
+    </p>
+  </footer>
+
+  <script>
+    // Sync reply-to with email field
+    document.getElementById('email').addEventListener('input', function() {
+      document.getElementById('reply-to').value = this.value;
+    });
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('register-form');
+      const data = new FormData(form);
+
+      // Build email body
+      const body = [
+        '=== NUEVO REGISTRO – ALERTA DE MERCADO AGROLIMUDA ===',
+        '',
+        'Nombre:        ' + (data.get('nombre') || '') + ' ' + (data.get('apellido') || ''),
+        'Email:         ' + (data.get('email') || ''),
+        'Teléfono:      ' + (data.get('telefono') || ''),
+        'Ciudad:        ' + (data.get('ciudad') || ''),
+        'Departamento:  ' + (data.get('departamento') || ''),
+        'País:          ' + (data.get('pais') || ''),
+        'Empresa:       ' + (data.get('empresa') || '—'),
+        'Intereses:     ' + (data.get('interes') || '—'),
+        '',
+        'Autorización:  ' + (data.get('consent') || 'No marcado'),
+        '',
+        'Fecha:         ' + new Date().toLocaleString('es-PY', { timeZone: 'America/Asuncion' }),
+        '=================================================',
+      ].join('\n');
+
+      // Send via mailto as fallback (opens email client)
+      // Primary: send via fetch to a simple endpoint
+      fetch('https://formspree.io/f/xpwzgqkb', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          _replyto:    data.get('email'),
+          _subject:    'Nuevo registro – Alerta de Mercado Agrolimuda',
+          to:          'emmanuel@agrolimuda.com',
+          nombre:      data.get('nombre') + ' ' + data.get('apellido'),
+          email:       data.get('email'),
+          telefono:    data.get('telefono'),
+          ciudad:      data.get('ciudad'),
+          departamento: data.get('departamento'),
+          pais:        data.get('pais'),
+          empresa:     data.get('empresa') || '—',
+          interes:     data.get('interes') || '—',
+          autorizacion: data.get('consent') || 'No marcado',
+          fecha:       new Date().toLocaleString('es-PY'),
+        })
+      })
+      .then(res => {
+        showSuccess();
+      })
+      .catch(() => {
+        // Fallback: open mailto
+        const mailto = 'mailto:emmanuel@agrolimuda.com'
+          + '?subject=' + encodeURIComponent('Nuevo registro – Alerta de Mercado Agrolimuda')
+          + '&body=' + encodeURIComponent(body);
+        window.location.href = mailto;
+        showSuccess();
+      });
+    }
+
+    function showSuccess() {
+      document.getElementById('form-container').style.display = 'none';
+      const s = document.getElementById('success-screen');
+      s.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
